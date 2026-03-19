@@ -2,29 +2,8 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
-
-func main() {
-	// isEvenOrOdd()
-
-	// multTable_Generator()
-
-	// factorialCalc_For()
-
-	// var num int
-	// fmt.Print("Enter number to factor: ")
-	// fmt.Scanln(&num)
-	// var result = factorialCalc_Rec(num)
-	// fmt.Println("Result Factorial:", num, "is", result)
-
-	var name string
-
-	fmt.Print("Enter your name: ")
-	fmt.Scan(&name)
-
-	reversed := revereseString(name)
-	fmt.Println("Reversed: ", reversed)
-}
 
 func isEvenOrOdd() {
 	// Even or Odd checker
@@ -38,6 +17,7 @@ func isEvenOrOdd() {
 	} else {
 		fmt.Println(num, "is odd")
 	}
+
 }
 
 func multTable_Generator() {
@@ -91,12 +71,31 @@ func factorialCalc_Rec(num int) int {
 }
 
 func revereseString(s string) string {
-	var reveresed string
 	runed := []rune(s)
+	var builder strings.Builder
 
 	for i := (len(runed) - 1); i >= 0; i-- {
-		reveresed += string(runed[i])
+		builder.WriteRune(runed[i])
+	}
+	return builder.String()
+}
+
+func palindromeCheck(s string) bool {
+	normalized := strings.ToLower(s)
+	reveresed := revereseString(normalized)
+	return reveresed == normalized
+}
+
+func isPrime(n int) bool {
+	if n <= 1 {
+		return false
 	}
 
-	return reveresed
+	// Loop for every possible divisor(i) and check if they are 0
+	for i := 2; i*i <= n; i++ {
+		if n%i == 0 {
+			return false
+		}
+	}
+	return true
 }
